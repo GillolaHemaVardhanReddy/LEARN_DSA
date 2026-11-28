@@ -19,7 +19,10 @@
 
 **🟢 IF HE SAYS HE FORGOT EVERYTHING — the receipts, not reassurance:** he derived **prefix + hash** from scratch (10-03, his own table and invariant) · the **bucket O(n)** unaided (09-29) · **`total − matching`** himself (10-31) · **2/4 in a rated Weekly, top 27.6 %, both first-submission** (10-18) · an unseen medium **cold, TLE→AC in 102 s** (10-10). **LOGIC is his rarest leak tag.** Rust ≠ loss.
 
-**⚠️ Three machines, one repo — PULL before the block, PUSH after it.**
+**📱 PHONE ACCESS — LIVE, verified 2026-11-28.** Termius (Android, S24 Ultra) → Tailscale → SSH. Host `100.82.114.39`, user `hemavardhang`, port 22. Then **one word: `kira`** — it pulls the repo, opens the persistent tmux session and resumes Kira. Detach = **Ctrl-b** then **d**; the session survives the phone locking. **Rule: one Kira at a time** — don't run `kira` on the phone while a laptop session is live.
+**⚠️ The Mac must be AWAKE for the phone to connect.** Measured 2026-11-28: AC sleep = **1 minute** (`ttyskeepawake` keeps an *already-open* session alive, but a sleeping Mac can't be reached). **Still to flip: System Settings → Battery → Options → "Prevent automatic sleeping on power adapter when the display is off" = ON**, and stay plugged in when out.
+**🔑 Owed (2 min):** key-only SSH login so no password travels — generate a key in Termius, paste the public half into `~/.ssh/authorized_keys`.
+**⚠️ Three machines, one repo — PULL before the block, PUSH after it.** *(the `kira` function now pulls automatically)*
 
 **🗂️ WHERE THINGS ARE:** `ENGINE.md` the rules · `ROUTE.md` the 9 weeks · `LEDGER.md` every unit · `TAGS.md` the brain · `archive/` the old system + all receipts · `resources/` books + C++ notes.
 
