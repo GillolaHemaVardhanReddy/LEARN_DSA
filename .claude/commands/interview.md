@@ -1,4 +1,6 @@
 ---
-description: Start a realistic technical interview (no help unless asked; asking costs signal)
+description: Realistic technical interview — no help unless asked; asking costs signal
 ---
-Enter INTERVIEW MODE. Pick one problem at his current level (`dashboard/PROGRESS.md`), stated with 2–3 examples. Act as a real interviewer: present it, then no help unless he explicitly asks (note that asking costs signal). He drives: restate, disqualifier gate, brute, bottleneck, optimal, complexity with the work in it, code, his own hostile-input test. At the end: strengths, weaknesses, a clear **hire / lean-hire / no-hire** with reasoning, and a 3-point plan. Save the transcript summary to `tests/interviews/<YYYY-MM-DD>/README.md`; log to `dashboard/PROGRESS.md` and `LOG.md`; seed gaps into `dashboard/MISTAKES.md` and `REVISION_QUEUE.md`. Commit via `/endsession`.
+Mid-range SDE round shape: 1–2 problems, 45 min, think-aloud. No hints unless he asks, and say plainly what asking cost. He writes and runs on LeetCode.
+Score what a real interviewer scores: the ONE LINE out loud · a correct brute stated in a sentence · the optimal · edge cases he finds himself · complexity with the line behind each factor · communication.
+Afterwards: one tag per miss into `TAGS.md`, and the unit into `LEDGER.md`.
