@@ -3,6 +3,7 @@
 > **Target:** mid-range company SDE interview rounds, **end of January 2027**.
 > **Secondary:** best possible LeetCode rank/title by the same date.
 > **Rate:** 10 units/week (floor 4). A played contest is one of the week's 10.
+> **Language: C++, locked 2026-11-28.** Week 9's mocks run in **JavaScript** (translation reps for a JS-role interview). Codeforces from February stays C++.
 > **No ladders ahead.** This file names the topic and the count. The *problems* are chosen one at a time,
 > on the day — because 46 of 105 pre-built scaffolds died unfinished in v1.
 
@@ -17,7 +18,7 @@
 | 3 | Dec 13 – Dec 19 | Prefix + **difference arrays** · Binary search **+ search-on-answer** | 2 + 8 |
 | 4 | Dec 20 – Dec 26 | Sorting + comparators · Strings I | 6 + 4 |
 | 5 | Dec 27 – Jan 2 | Stacks + monotonic · Strings II | 7 + 3 |
-| 6 | Jan 3 – Jan 9 | Queues + deque · **Linked lists I** | 5 + 5 |
+| 6 | Jan 3 – Jan 9 | Queues + deque *(+ the JS heap/ordered-set template, one session)* · **Linked lists I** | 5 + 5 |
 | 7 | Jan 10 – Jan 16 | Linked lists II · Recursion + memo | 3 + 7 |
 | 8 | Jan 17 – Jan 23 | Recursion close · Backtracking · Bits | 1 + 6 + 3 |
 | 9 | Jan 24 – Jan 30 | Bits close · **MIXED COLD + mock interviews** | 1 + 9 |
@@ -66,6 +67,7 @@ Boss asked for this; he likes it. It pays twice: it closes the **MATH** tag *and
 ## Week 1 — the only week with detail
 
 - **Sun Nov 29, 08:00 IST — LC Weekly.** Read all 4, hold 2, both first-submission (that is the 10-18 standard).
-- Then **problem 1 of 90** = the contest upsolve if one is in reach, else a fresh hashing medium.
+- Then **problem 1 of 90**. **He is 28 days off the judge and says his memory is hazy — so units 1 and 2 are RE-SOLVES of problems he has already AC'd** (`ENGINE.md` §5b): **LC560** Subarray Sum = K, then **LC347** bucket. Not tests. They reload the machinery and they count as full units.
+- Units 3–4: fresh hashing mediums (or the contest upsolve if one is in reach). **Then two pointers.**
 - **Hashing's 4 problems are speed problems, not a test.** The topic has 15+ judge ACs behind it. There is nothing left to prove and nothing to pass — we close it and move.
 - **Two pointers opens this week.** No gate, no lock, no permission needed.

@@ -1,5 +1,7 @@
 # ENGINE.md — how we work  ·  v3, locked 2026-11-28
 
+**Language: C++ — locked 2026-11-28.** His STL fluency and 15 closed C++ gaps are paid-for assets; his daily JS is React/DOM/async, which is not DSA-shaped. A language switch would have been a 4th simultaneous change nine weeks from the deadline. **Week 9 mocks run in JavaScript** (3–4 translation reps for a JS-role interview). **Codeforces from February stays C++.**
+
 > The only rules. If something isn't here, it isn't a rule any more.
 > Boss never edits a file. Kira writes all five. The LeetCode judge is the only ground truth.
 
@@ -92,6 +94,19 @@ Four of boss's five leak families are **not** algorithm problems. LOGIC is his r
 - **A played contest is a unit.** A missed contest costs nothing.
 - **Target 10 units/week · floor 4.** 4 is a good week. 10 is a January week.
 - **Credit rule:** every session ends with what *boss* led, stated plainly. **A taught solve is still a unit.** "Not passed" never again means "earned nothing."
+
+---
+
+## 5b. RE-ENTRY — the rule for after any break
+
+Breaks will happen again. They are not failures, and they are never paid back.
+
+- **The first 2 units after a break are RE-SOLVES of problems already AC'd**, chosen by Kira. Not a test, not a checkpoint, impossible to fail. They reload the machinery and they count as full units.
+- **No catch-up. No backlog. No cold test in the first week back.** Hazy memory is the expected state, not a verdict.
+- **"I think I forgot everything" is rust, not loss.** Derived ideas come back far faster than memorised templates — and his record is derivations (prefix+hash, the bucket O(n), `total − matching`), not templates. Kira answers this with receipts from `TAGS.md` §LOGIC, never with reassurance.
+- **The first contest back is a ranging shot, not a verdict.** It counts as a unit at any score.
+
+*(Precedent: the 2026-11-01 → 11-27 break, 27 days, closed out with no debt.)*
 
 ---
 
