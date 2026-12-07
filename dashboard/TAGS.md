@@ -8,11 +8,11 @@
 
 | Tag | Open | Closed | Last fired | Status |
 |---|---|---|---|---|
-| **READING** | 3 | 1 | 2026-10-31 | 🔴 **hottest** — the biggest single cost in the program |
-| **MATH** | 2 | 1 | 2026-10-31 | 🔴 hot, and now has its own daily 10-min lane |
-| **LANGUAGE** | 1 | 4 | 2026-10-31 | 🟡 closes steadily — these are told, never derived |
-| **HABIT** | 2 | 1 | 2026-10-31 | 🟡 one big one CLOSED on live-contest evidence |
-| **LOGIC** | 0 | — | — | 🟢 **his rarest tag.** Read the receipts below before ever doubting him |
+| **READING** | 3 | 1 | 2026-10-31 | 🔴 **hottest** — not tested 12-07: the ONE LINE was skipped on all 3 units |
+| **MATH** | 3 | 1 | 2026-12-07 | 🔴 hot — fired 12-07 (negative remainder range) |
+| **LANGUAGE** | 3 | 4 | 2026-12-07 | 🟡 3 new on 12-07 — one is **JS bleeding into C++** (`for x in`) |
+| **HABIT** | 3 | 1 | 2026-12-07 | 🔴 **the ONE LINE skipped 3/3 units on 12-07** — the READING fix is not being run |
+| **LOGIC** | 1 | — | 2026-12-07 | 🟢 still his rarest — one fire, and he derived the math himself; only the "equality = lookup" step needed a table |
 
 ---
 
@@ -33,6 +33,7 @@
 |---|---|---|---|
 | **Overflow magnitude** | 2026-07-06 | 🔴 **10-31, after two explicit warnings** | **WIDEN BEFORE THE ARITHMETIC, not at the return.** `int` ≈ 2.1·10⁹ · `long long` ≈ 9.2·10¹⁸. The tell: this only fires when he thinks he is nearly done |
 | **nCr / nPr not known** | 2026-10-31 | 🔴 10-31 | `nPr = n!/(n−r)!` · `nCr = nPr/r!` · pairs ⇒ `nC2 = n(n−1)/2`. Week 2's math card |
+| **Negative remainder range** | 2026-12-07 | 🔴 12-07 (LC974) | `x % k` in C++ lies in **(−k, k)**. Normalise with `((x % k) + k) % k` — one `+k` is enough only **after** the first `%`. He fixed `(x+k)%k` himself once shown −3 with k=2 |
 | ~~budget in digits~~ | 2026-08-10 | 🟢 banked 3/3 by 10-09 | now the last clause of every ONE LINE |
 
 ## LANGUAGE — C++ 🟡 *(these get TOLD, never derived)*
@@ -43,6 +44,8 @@
 | 17 | `map.count(key)` returns **0 or 1**, not the frequency | 🟢 closed 10-09 |
 | 18 | a **string key costs its length** to hash | 🟡 open — re-test rides on the next string problem |
 | 19 | had never written a C++ **class** — it cost him a Weekly Q3 | 🟢 closed 10-12 (BusBooking AC, first submission) |
+| 21 | C++ `%` **keeps the sign** (`-3 % 2 == -1`; Python gives 1) | 🔴 open, born 12-07 — he diagnosed it himself on LC974 |
+| 22 | **JS bleed:** `for (auto x in v)` and `vector(n, [])` — JS/Python syntax typed into C++ | 🔴 open, born 12-07 (LC347). Compiler catches it — told, not derived |
 | 20 | cast **syntax** for multi-word types **and placement** — `(long long)x * y`, *before* the arithmetic | 🔴 open, born 10-31 |
 
 *Older closed gaps (#1–15: `npos`, empty-container `.back()`, comparators, `vector` vs `map` `operator[]`, bucket slot types, sentinels) live in `archive/CPP_GAPS.md`.*
@@ -52,6 +55,8 @@
 | Item | Last | The fix |
 |---|---|---|
 | **Carries a tool OR a seed into the wrong problem** | 🔴 10-31 — carried the empty-prefix seed `check[0]=1` into a *label* problem, inventing a ghost index. **He caught it himself** off one hostile input | the budget clause of the ONE LINE. `n ≤ 100` does not mean "find the O(n)" — it means **brute it and spend the minutes on edges** |
+| **Skips the ONE LINE, goes straight to code** | 🔴 born 12-07 — 3 of 3 units, asked 4 times | the line is the READING fix; skipping it means READING is never tested. Next session: **no code is looked at until the line is sent** |
+| **Off-by-one on a reverse loop** (12-07 LC347: start `n+1` on a size-`n+1` vector, `j++` going down) | 🔴 12-07 — fixed himself off one "trace j with n=3" | last valid index = size − 1 · a loop going down uses `--` |
 | **Reads his INTENT, not his line** | 🟢 held 10-08, 10-10 · 🔴 4th fire 10-07 | before writing any `+=`/`++`, say what the right-hand side **IS** — a count? a 1? a max? — then write it. On a wrong line Kira gives **line numbers only** |
 | ~~Premature "done" / judge-as-debugger~~ | ✅ **CLOSED 2026-10-18** on four holds, two in a rated contest | *"Run is FREE. Compile errors cost zero rating; a WA costs 5 minutes. A contest only charges you TIME."* One post-close practice fire (10-27); a 3rd re-opens it |
 
@@ -64,6 +69,8 @@ Receipts, all unaided, all on the judge:
 - **2026-10-05** — the `a+b = −(c+d)` split for LC454, unaided, priced n⁴ → n² in digits.
 - **2026-10-31** — **`answer = all pairs − matching pairs`** on LC2364, found it himself; diagnosed a ghost index off one hostile input; cross-checked `0+1+2 = 3 = 3C2` on his own.
 - **2026-10-18** — rated Weekly: **2/4, top 27.6 %, both first-submission**, Q1 in 4 minutes of thought.
+
+- **2026-12-07** — LC974: derived `p[j] % k == p[i−1] % k` himself, cold, from the LC560 identity. *One LOGIC fire the same day: didn't see that an equality of two prefixes is a map lookup (thought it meant two loops). Asked abstractly twice; the **side-by-side table LC560 vs LC974** landed it.*
 
 **Four of five leak families are not algorithm problems.** The engine drills reading, math and C++ — not the algorithms he keeps proving he can derive.
 
@@ -85,3 +92,7 @@ Receipts, all unaided, all on the judge:
 ## Experiments running
 - **E1 (from 2026-11-28):** the ONE LINE replaces the 4-question gate. **Measure:** READING fires per 10 problems. Baseline = 4 open READING items in ~20 problems. He can veto it any time.
 - **E2 (from 2026-11-28):** brute as a sentence, not code. **Measure:** minutes to first optimal submission, and whether LOGIC stays at zero.
+| **Side-by-side table "the problem you just solved vs this one"** bridges a new problem to an old move in one shot | 12-07 LC974: "two loops?" asked twice; the LC560/LC974 four-row table ended it |
+| **My example must not have a coincidence in it** | 12-07: on `[2,3,5]` all matching remainders were 0, so he read the rule as "== 0". A second table where the pair is 1s fixed it. Pick 3-element examples where the thing being shown is **not** 0 / not all-same |
+| **"Trace j with n=3" finds loop-bound bugs without naming them** | 12-07 LC347: both bugs on line 15 fixed himself off that one sentence |
+| ⚠️ **Session length** | 12-07 ran ~12:50 → 19:55 (with breaks) for 3 units. Plan said 2 blocks + a break. Hold the cap |
