@@ -32,7 +32,7 @@
 | Item | Born | Last | The fix |
 |---|---|---|---|
 | **Overflow magnitude** | 2026-07-06 | 🔴 **10-31, after two explicit warnings** | **WIDEN BEFORE THE ARITHMETIC, not at the return.** `int` ≈ 2.1·10⁹ · `long long` ≈ 9.2·10¹⁸. The tell: this only fires when he thinks he is nearly done |
-| **nCr / nPr not known** | 2026-10-31 | 🔴 10-31 | `nPr = n!/(n−r)!` · `nCr = nPr/r!` · pairs ⇒ `nC2 = n(n−1)/2`. Week 2's math card |
+| **nCr / nPr not known** | 2026-10-31 | 🔴 **12-07 again** (LC2352: reached for 2P2 where the count is rows × cols — every row pairs with every column, nothing is arranged) | `nPr = n!/(n−r)!` · `nCr = nPr/r!` · pairs ⇒ `nC2 = n(n−1)/2`. Week 2's math card |
 | **Negative remainder range** | 2026-12-07 | 🔴 12-07 (LC974) | `x % k` in C++ lies in **(−k, k)**. Normalise with `((x % k) + k) % k` — one `+k` is enough only **after** the first `%`. He fixed `(x+k)%k` himself once shown −3 with k=2 |
 | ~~budget in digits~~ | 2026-08-10 | 🟢 banked 3/3 by 10-09 | now the last clause of every ONE LINE |
 
@@ -55,7 +55,7 @@
 | Item | Last | The fix |
 |---|---|---|
 | **Carries a tool OR a seed into the wrong problem** | 🔴 10-31 — carried the empty-prefix seed `check[0]=1` into a *label* problem, inventing a ghost index. **He caught it himself** off one hostile input | the budget clause of the ONE LINE. `n ≤ 100` does not mean "find the O(n)" — it means **brute it and spend the minutes on edges** |
-| **Skips the ONE LINE, goes straight to code** | 🔴 born 12-07 — 3 of 3 units, asked 4 times | the line is the READING fix; skipping it means READING is never tested. Next session: **no code is looked at until the line is sent** |
+| **Skips the ONE LINE, goes straight to code** | 🔴 born 12-07 — 3 of 3 units, asked 4 times · 🟢 **held once** 12-07 evening on LC2352, unprompted | the line is the READING fix; skipping it means READING is never tested. Next session: **no code is looked at until the line is sent** |
 | **Off-by-one on a reverse loop** (12-07 LC347: start `n+1` on a size-`n+1` vector, `j++` going down) | 🔴 12-07 — fixed himself off one "trace j with n=3" | last valid index = size − 1 · a loop going down uses `--` |
 | **Reads his INTENT, not his line** | 🟢 held 10-08, 10-10 · 🔴 4th fire 10-07 | before writing any `+=`/`++`, say what the right-hand side **IS** — a count? a 1? a max? — then write it. On a wrong line Kira gives **line numbers only** |
 | ~~Premature "done" / judge-as-debugger~~ | ✅ **CLOSED 2026-10-18** on four holds, two in a rated contest | *"Run is FREE. Compile errors cost zero rating; a WA costs 5 minutes. A contest only charges you TIME."* One post-close practice fire (10-27); a 3rd re-opens it |

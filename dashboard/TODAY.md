@@ -4,7 +4,7 @@
 
 **🏁 NEXT CONTEST: Sun Dec 13, 08:00 IST — LC Weekly.** First one back = a ranging shot, not a verdict. Counts as a unit at any score. Next Biweekly ≈ Sat Dec 19, 20:00 (verify on leetcode.com).
 
-**⏯️ RESUME — unit 4 = LC2352 Equal Row and Column Pairs** (fresh hashing; https://leetcode.com/problems/equal-row-and-column-pairs/). It also re-tests **CPP_GAPS #18** (a string/vector key costs its length to hash). **Open with the ONE LINE — no code is looked at until the line is sent.** That closes hashing (4/4). **Then two pointers ×6.**
+**⏯️ RESUME — unit 4 = LC2352 Equal Row and Column Pairs, MID-PROBLEM** (https://leetcode.com/problems/equal-row-and-column-pairs/). Started 12-07 evening as a MICRO, not finished. **Already his:** the ONE LINE ("how many row-column pairs equal, n ≤ 200, brute n³" — first line sent this week ✓) · string key per row/col · found the `"1,11"` vs `"11,1"` collision fix himself (add `,`) · **pairs per key = rows × cols** (after misreading it as 2P2 — broken on a 3-rows/1-col table). **Still owed, then code it:** (1) the approach in one sentence — what goes in the map, what each column does · (2) **200³ in digits** (asked twice — next time hand it as a filled table, never a 3rd abstract ask). Re-tests **CPP_GAPS #18** (a string key costs its length). That closes hashing 4/4. **Then two pointers ×6.**
 
 **📍 WEEK 1 of 10** (Dec 6 – Dec 12) · Hashing **3/4** · Two pointers **0/6**. The old week 1 (Nov 29 – Dec 5) closed at 0 — no debt.
 
