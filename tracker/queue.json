@@ -1,0 +1,29 @@
+{
+  "_law": "At most 3. ROUTE.md: problems are chosen one at a time, on the day -- 46 of 105 pre-built scaffolds died unfinished in v1. The tool warns when fewer than 2 are left; Kira refills in session. Never stack a ladder here.",
+  "problems": [
+    {
+      "id": "LC2352",
+      "slug": "equal-row-and-column-pairs",
+      "name": "Equal Row and Column Pairs",
+      "n": "n ≤ 200",
+      "brute": "200x200x200 = 8·10⁶",
+      "note": "Resume. Already yours: the ONE LINE, the ',' separator fix, pairs per key = rows x cols. Closes hashing 4/4."
+    },
+    {
+      "id": "LC167",
+      "slug": "two-sum-ii-input-array-is-sorted",
+      "name": "Two Sum II - Input Array Is Sorted",
+      "n": "n ≤ 3·10⁴",
+      "brute": "n² = 9·10⁸ -- too slow",
+      "note": "Two pointers #1. The array is SORTED -- that is the whole hint."
+    },
+    {
+      "id": "LC11",
+      "slug": "container-with-most-water",
+      "name": "Container With Most Water",
+      "n": "n ≤ 10⁵",
+      "brute": "n² = 10¹⁰ -- far too slow",
+      "note": "Two pointers #2. Area = min(height) x distance. Which wall do you move, and why is it never the tall one?"
+    }
+  ]
+}
