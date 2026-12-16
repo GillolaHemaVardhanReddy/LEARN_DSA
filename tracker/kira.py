@@ -16,7 +16,7 @@ the moment the judge shows a submission today, the pokes STOP. Submitting buys s
 A unit = one problem SUBMITTED to the judge that day (ENGINE 5). WA and TLE count.
 """
 
-import json, os, random, ssl, sys, urllib.request
+import collections, json, os, random, ssl, sys, urllib.request
 from datetime import datetime, timedelta, timezone, date
 
 USER     = "hemavardhan2076"
@@ -169,7 +169,24 @@ def mood_slot(m):
     return (today() - EPOCH).days * len(hs) + i
 
 
-def roast(mood):
+def ctx(state, p=None, left=0):
+    """Every line is a template. These are the only facts it may speak -- all from the judge."""
+    return collections.defaultdict(str, {
+        "n7": units_in(state, 7), "n30": units_in(state, 30),
+        "days": empty_run(state), "weeks": weeks_left(), "left": left,
+        "id": p["id"] if p else "the queued problem", "prob": p["name"] if p else "it",
+        "bound": p["n"] if p else "its bound", "brute": p["brute"] if p else "more than it should",
+    })
+
+
+def fill(line, c):
+    try:
+        return line.format_map(c)
+    except Exception:
+        return line          # a bad placeholder must never silence the push
+
+
+def roast(mood, c):
     """Walk a fixed shuffle of every line x tail combo. Stateless and non-repeating:
     the same slot always yields the same line, and the cycle outlasts the route."""
     v = voice()
@@ -177,7 +194,7 @@ def roast(mood):
     rnd = random.Random("kira-%s" % mood)      # fixed seed => stable order
     rnd.shuffle(combos)
     a, b = combos[mood_slot(mood) % len(combos)]
-    return "%s %s" % (v[mood][a], v["tail"][b])
+    return fill("%s %s" % (v[mood][a], v["tail"][b]), c)
 
 
 def mood():
@@ -233,11 +250,12 @@ def poke(state):
     p, left = next_problem(state)
     url = "https://leetcode.com/problems/%s/" % p["slug"] if p else ""
     h, m = now_ist().hour, mood()
-    line = roast(m)
+    c = ctx(state, p, left)
+    line = roast(m, c)
     pri = {"cold": "default", "warm": "default", "hot": "high"}[m]
 
     if h == 9 and p:                                   # the day opens with the problem
-        push("Ey ra -- %s" % p["name"],
+        push("%s · %s" % (p["id"], p["name"]),
              "%s\n\n%s\n\nTap chesi open chey. Phone lo 10 nimishalu, code lekunda -- adi kuda kept day."
              % (line, problem_card(p)),
              priority="high", tags="boxing_glove", click=url)
@@ -252,26 +270,27 @@ def poke(state):
     if kind == "budget":
         n, br, ans = BUDGETS[slot() % len(BUDGETS)]
         body = "%s, %s => entha?\n\n%s\n\n%s" % (n, br, ans, line)
-        title = "Budget check ra"
+        title = "Budget check"
     elif kind == "math":
         body = "%s\n\n%s" % (MATH[slot() % len(MATH)], line)
-        title = "Math card -- 10 nimishalu"
+        title = "Math card · 10 min"
     elif kind == "receipt":
-        body = "%s\n\nRust ante loss kadu ra. %s" % (RECEIPTS[slot() % len(RECEIPTS)], line)
-        title = "Nee sontha record ra"
+        body = "%s\n\n%s" % (RECEIPTS[slot() % len(RECEIPTS)], line)
+        title = "Nee sontha record"
     elif kind == "oneline":
         body = ("Find [how many / which / the best] ____ , picks [contiguous / any order] , "
                 "n <= ____ => brute costs ____ .\n\nIdi rayyi, aa taruvate code. %s" % line)
         title = "THE ONE LINE"
     elif kind == "card" and p:
         body = "%s\n\n%s" % (problem_card(p), line)
-        title = "Inka ikkade undi: %s" % p["name"]
+        title = "Still open · %s" % p["name"]
     else:
         body = "%s\n\n%s" % (line, tail_numbers(state))
-        title = {"cold": "Ey ra", "warm": "Sagam roju aipoyindi",
-                 "hot": "Raatri avthundi ra"}[m]
+        title = {"cold": "Day open · last-7 = %d",
+                 "warm": "Half the day gone · last-7 = %d",
+                 "hot":  "Last window · last-7 = %d"}[m] % units_in(state, 7)
 
-    if p:
+    if p and kind != "card":
         body += "\n\nQueued: %s %s" % (p["id"], p["name"])
     push(title, body, priority=pri, tags="boxing_glove", click=url)
 
@@ -279,10 +298,11 @@ def poke(state):
 def praise(state):
     got = units_today(state)
     v = voice()
-    line = "%s %s" % (v["done"][slot() % len(v["done"])],
-                      v["tail"][(slot() * 7) % len(v["tail"])])
+    line = fill("%s %s" % (v["done"][slot() % len(v["done"])],
+                           v["tail"][(slot() * 7) % len(v["tail"])]), ctx(state))
     names = ", ".join(s.replace("-", " ") for s in got)
-    push("Kept ra -- %d unit%s" % (len(got), "" if len(got) == 1 else "s"),
+    push("Kept · %d unit%s · last-7 = %d" % (
+             len(got), "" if len(got) == 1 else "s", units_in(state, 7)),
          "%s\n\nJudge: %s\n%s\n\nIka ee roju notification ledu. Nuvvu sampadinchav."
          % (line, names, tail_numbers(state)),
          priority="low", tags="white_check_mark")
@@ -296,15 +316,15 @@ def verdict(state):
     run, p = empty_run(state), next_problem(state)[0]
     url = "https://leetcode.com/problems/%s/" % p["slug"] if p else ""
     if run == 0:
-        title, extra, pri = "Ee roju zero ra", "Oka missed day cost exactly 1. Antha ne, kani 1 kuda ekkuve.", "high"
+        title, extra, pri = "Today = 0", "Oka missed day cost exactly 1. Antha ne, kani 1 kuda ekkuve.", "high"
     elif run == 1:
-        title, extra, pri = "Rendo roju dark", "Catch-up ledu, debt ledu ra. Kani last-7 ni kadipedi submission okkate.", "high"
+        title, extra, pri = "Day 2 dark", "Catch-up ledu, debt ledu ra. Kani last-7 ni kadipedi submission okkate.", "high"
     else:
-        title, extra, pri = ("%d rojulu dark ra" % (run + 1),
+        title, extra, pri = ("Day %d dark · last-7 = %d" % (run + 1, units_in(state, 7)),
                              "%s\n\nIdi pattern ra, verdict kadu. Peru pettu, munduku padu."
                              % RECEIPTS[run % len(RECEIPTS)], "urgent")
     body = "%s\n\n%s\n\nMICRO: 10 nimishalu, phone, ONE LINE + approach, code ledu. Adi full unit.\n\n%s" % (
-        roast("hot"), extra, tail_numbers(state))
+        roast("hot", ctx(state, p)), extra, tail_numbers(state))
     if p:
         body += "\n\nQueued: %s %s -- tap chey." % (p["id"], p["name"])
     push(title, body, priority=pri, tags="rotating_light", click=url)
