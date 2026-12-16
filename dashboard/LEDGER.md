@@ -25,4 +25,5 @@
 | Week | Units | Last-7 at close | Contest | Hottest tag | Next week's adjustment |
 |---|---|---|---|---|---|
 | old 1 · Nov 29 – Dec 5 | 0 | 0 | none played | — | route slid one week, no debt |
-| 1 · Dec 6 – Dec 12 | *open* | | Weekly 12-13 | | |
+| 1 · Dec 6 – Dec 12 | **3** | 3 | Weekly 12-13 **not played** | HABIT (ONE LINE skipped 3/3) | floor 4 missed by 1 · backlog cap 2 carries LC2352 + one two-pointer, rest expired |
+| 2 · Dec 13 – Dec 19 | *open* — **0 so far** | | Biweekly 12-19 · Weekly 12-20 | **HABIT** | 12-15 and 12-16 both went to building the tracker, zero units. No row below: **a unit is a submission, and there was none.** |

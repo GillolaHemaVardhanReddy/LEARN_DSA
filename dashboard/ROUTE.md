@@ -51,7 +51,7 @@ Boss asked for this; he likes it. It pays twice: it closes the **MATH** tag *and
 
 ## Contests — the use, not the training
 
-**LC Weekly · every Sunday 08:00 IST** — ~~Nov 29 · Dec 6~~ (not played) · **Dec 13** · 20 · 27 · Jan 3 · 10 · 17 · 24 · 31 · Feb 7 · 14
+**LC Weekly · every Sunday 08:00 IST** — ~~Nov 29 · Dec 6~~ (not played) · ~~Dec 13~~ (not played) · **Dec 20** · 27 · Jan 3 · 10 · 17 · 24 · 31 · Feb 7 · 14
 **LC Biweekly · alternate Saturdays 20:00 IST** — ~~Dec 5~~ (not played) · Dec 19 · Jan 2 · Jan 16 · Jan 30 · Feb 13
 *(derived from the 2026-09-12 anchor + 14 days — Kira verifies on leetcode.com before each Saturday, never asserts)*
 

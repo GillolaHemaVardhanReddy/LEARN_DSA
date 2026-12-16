@@ -8,10 +8,10 @@
 
 | Tag | Open | Closed | Last fired | Status |
 |---|---|---|---|---|
-| **READING** | 3 | 1 | 2026-10-31 | 🔴 **hottest** — not tested 12-07: the ONE LINE was skipped on all 3 units |
+| **READING** | 3 | 1 | 2026-10-31 | 🔴 hot — **still untested**: the ONE LINE was skipped on all 3 units on 12-07, and no units since |
 | **MATH** | 3 | 1 | 2026-12-07 | 🔴 hot — fired 12-07 (negative remainder range) |
 | **LANGUAGE** | 3 | 4 | 2026-12-07 | 🟡 3 new on 12-07 — one is **JS bleeding into C++** (`for x in`) |
-| **HABIT** | 3 | 1 | 2026-12-07 | 🔴 **the ONE LINE skipped 3/3 units on 12-07** — the READING fix is not being run |
+| **HABIT** | 4 | 1 | 2026-12-16 | 🔴 **HOTTEST (overtook READING 12-16)** — two whole sessions on the tracker, **zero units**; plus the ONE LINE skipped 3/3 on 12-07 |
 | **LOGIC** | 1 | — | 2026-12-07 | 🟢 still his rarest — one fire, and he derived the math himself; only the "equality = lookup" step needed a table |
 
 ---
@@ -57,6 +57,7 @@
 | **Carries a tool OR a seed into the wrong problem** | 🔴 10-31 — carried the empty-prefix seed `check[0]=1` into a *label* problem, inventing a ghost index. **He caught it himself** off one hostile input | the budget clause of the ONE LINE. `n ≤ 100` does not mean "find the O(n)" — it means **brute it and spend the minutes on edges** |
 | **Skips the ONE LINE, goes straight to code** | 🔴 born 12-07 — 3 of 3 units, asked 4 times · 🟢 **held once** 12-07 evening on LC2352, unprompted | the line is the READING fix; skipping it means READING is never tested. Next session: **no code is looked at until the line is sent** |
 | **Off-by-one on a reverse loop** (12-07 LC347: start `n+1` on a size-`n+1` vector, `j++` going down) | 🔴 12-07 — fixed himself off one "trace j with n=3" | last valid index = size − 1 · a loop going down uses `--` |
+| **Builds the tool instead of doing the rep** | 🔴 born 12-15, fired again 12-16 — two full sessions (tracker build, voice rewrite, Blender question) with **0 units on the judge**; 8 dark days. Kira named it **three times** in-session and it did not convert | the tool is now DONE and armed — there is nothing left to build, so the dodge has lost its cover. **Next session: no tracker edits until a submission id exists for that day.** The system's own words, written into `voice.json` on 12-15: *"Problem kastam kadu — start cheyadam kastam."* |
 | **Reads his INTENT, not his line** | 🟢 held 10-08, 10-10 · 🔴 4th fire 10-07 | before writing any `+=`/`++`, say what the right-hand side **IS** — a count? a 1? a max? — then write it. On a wrong line Kira gives **line numbers only** |
 | ~~Premature "done" / judge-as-debugger~~ | ✅ **CLOSED 2026-10-18** on four holds, two in a rated contest | *"Run is FREE. Compile errors cost zero rating; a WA costs 5 minutes. A contest only charges you TIME."* One post-close practice fire (10-27); a 3rd re-opens it |
 
@@ -92,7 +93,10 @@ Receipts, all unaided, all on the judge:
 ## Experiments running
 - **E1 (from 2026-11-28):** the ONE LINE replaces the 4-question gate. **Measure:** READING fires per 10 problems. Baseline = 4 open READING items in ~20 problems. He can veto it any time.
 - **E2 (from 2026-11-28):** brute as a sentence, not code. **Measure:** minutes to first optimal submission, and whether LOGIC stays at zero.
+- **E3 (from 2026-12-16):** **the tracker as an external mechanism for the HABIT leak.** Hourly judge-driven pushes, 09:00–21:00 IST, silence bought by one submission. **Hypothesis:** adherence fails at *starting*, not at tracking or at motivation-in-session — so pressure applied when Kira is absent is what moves last-7. **Measure:** units in the 7 days from 12-16 vs the 3 of the previous 30. **Kill criterion:** if last-7 is still ≤ 1 on 12-23, the mechanism is wrong and we stop blaming the habit.
 | **Side-by-side table "the problem you just solved vs this one"** bridges a new problem to an old move in one shot | 12-07 LC974: "two loops?" asked twice; the LC560/LC974 four-row table ended it |
 | **My example must not have a coincidence in it** | 12-07: on `[2,3,5]` all matching remainders were 0, so he read the rule as "== 0". A second table where the pair is 1s fixed it. Pick 3-element examples where the thing being shown is **not** 0 / not all-same |
 | **"Trace j with n=3" finds loop-bound bugs without naming them** | 12-07 LC347: both bugs on line 15 fixed himself off that one sentence |
+| ⚠️ **Naming the dodge does NOT convert it — three times, 12-15/16** | Kira named the tool-building dodge at every turn and boss kept going (he overrode once explicitly, which ENGINE honours). **Finding: a named dodge needs a MECHANISM, not a third naming.** The tracker is that mechanism — it is the first thing in this system that applies pressure when Kira is not in the room. Measure it: does last-7 move in the 7 days from 12-16? |
+| ✅ **He ships real engineering fast when he owns the idea** | 12-15/16: the whole tracker — judge-driven, no self-report, stateless non-repeating voice, hourly CI — specified, built, measured and shipped in two sittings, and **he caught the register problem himself** ("sentences not good, too vague"), which was the correct critique. Same energy, pointed at LC2352, closes hashing in 10 minutes |
 | ⚠️ **Session length** | 12-07 ran ~12:50 → 19:55 (with breaks) for 3 units. Plan said 2 blocks + a break. Hold the cap |
